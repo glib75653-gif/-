@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Вхід в адмін-панель - ТехноМагазин{% endblock %}
+
+{% block content %}
+<div style="max-width: 450px; margin: 50px auto;">
+    <div style="text-align: center; margin-bottom: 40px;">
+        <h1 style="color: #667eea; font-size: 36px; margin-bottom: 10px;">🔐 Вхід для адміністратора</h1>
+        <p style="color: #666;">Введіть логін та пароль для доступу</p>
+    </div>
+
+    <div style="background: #f9f9f9; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        <form method="POST">
+            <div style="margin-bottom: 25px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">
+                    👤 Логін
+                </label>
+                <input type="text"
+                       name="username"
+                       required
+                       placeholder="Введіть логін"
+                       style="width: 100%; padding: 15px; border: 2px solid #ddd; border-radius: 10px; font-size: 16px; transition: border-color 0.3s;"
+                       onfocus="this.style.borderColor='#667eea'"
+                       onblur="this.style.borderColor='#ddd'">
+            </div>
+
+            <div style="margin-bottom: 30px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">
+                    🔒 Пароль
+                </label>
+                <input type="password"
+                       name="password"
+                       required
+                       placeholder="Введіть пароль"
+                       style="width: 100%; padding: 15px; border: 2px solid #ddd; border-radius: 10px; font-size: 16px; transition: border-color 0.3s;"
+                       onfocus="this.style.borderColor='#667eea'"
+                       onblur="this.style.borderColor='#ddd'">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 18px;">
+                Увійти
+            </button>
+        </form>
+
+        <div style="margin-top: 25px; padding-top: 25px; border-top: 2px solid #e0e0e0; text-align: center;">
+            <p style="color: #999; font-size: 14px; margin-bottom: 10px;">Тестові дані для входу:</p>
+            <p style="color: #667eea; font-weight: 600;">Логін: admin | Пароль: admin123</p>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="/" style="color: #667eea; text-decoration: none; font-weight: 600;">
+            ← Повернутися в магазин
+        </a>
+    </div>
+</div>
+{% endblock %}

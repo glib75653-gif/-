@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - ТехноМагазин{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 20px;">
+    <a href="{{ url_for('index') }}" style="color: #667eea; text-decoration: none; font-size: 16px;">
+        ← Назад до каталогу
+    </a>
+</div>
+
+<div class="product-detail-container">
+    <div class="product-image-section">
+        <img src="{{ product.image }}" alt="{{ product.name }}">
+    </div>
+    
+    <div class="product-info-section">
+        <span class="category-badge">{{ product.category }}</span>
+        <h1>{{ product.name }}</h1>
+        <div class="price-section">
+            <span class="price">{{ product.price }} ₴</span>
+        </div>
+        
+        <div class="product-description">
+            <h3>Опис товару</h3>
+            <p>{{ product.description }}</p>
+        </div>
+        
+        <div class="product-features">
+            <h3>Характеристики</h3>
+            <ul>
+                <li>✅ Офіційна гарантія від виробника</li>
+                <li>✅ Безкоштовна доставка по Україні</li>
+                <li>✅ Повернення протягом 14 днів</li>
+                <li>✅ Оплата при отриманні</li>
+            </ul>
+        </div>
+        
+        <div class="action-buttons">
+            <a href="{{ url_for('add_to_cart', product_id=product.id) }}" class="btn btn-primary" style="flex: 2;">
+                🛒 Додати в кошик
+            </a>
+            <a href="{{ url_for('checkout') }}" class="btn btn-success" style="flex: 1;">
+                ⚡ Купити зараз
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .product-detail-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        margin-top: 30px;
+    }
+    
+    .product-image-section img {
+        width: 100%;
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+    
+    .product-info-section {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .category-badge {
+        background: #667eea;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 600;
+        display: inline-block;
+        width: fit-content;
+    }
+    
+    .product-info-section h1 {
+        font-size: 36px;
+        color: #333;
+        margin: 0;
+    }
+    
+    .price-section {
+        padding: 20px 0;
+        border-top: 2px solid #e0e0e0;
+        border-bottom: 2px solid #e0e0e0;
+    }
+    
+    .price {
+        font-size: 42px;
+        font-weight: bold;
+        color: #2ed573;
+    }
+    
+    .product-description {
+        background: #f9f9f9;
+        padding: 25px;
+        border-radius: 10px;
+    }
+    
+    .product-description h3 {
+        margin-bottom: 15px;
+        color: #333;
+    }
+    
+    .product-description p {
+        color: #666;
+        line-height: 1.8;
+        font-size: 16px;
+    }
+    
+    .product-features {
+        background: #f9f9f9;
+        padding: 25px;
+        border-radius: 10px;
+    }
+    
+    .product-features h3 {
+        margin-bottom: 15px;
+        color: #333;
+    }
+    
+    .product-features ul {
+        list-style: none;
+        padding: 0;
+    }
+    
+    .product-features li {
+        padding: 10px 0;
+        color: #666;
+        font-size: 16px;
+        border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .product-features li:last-child {
+        border-bottom: none;
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+    }
+    
+    .action-buttons .btn {
+        padding: 18px;
+        font-size: 18px;
+        font-weight: 600;
+    }
+    
+    @media (max-width: 968px) {
+        .product-detail-container {
+            grid-template-columns: 1fr;
+        }
+        
+        .action-buttons {
+            flex-direction: column;
+        }
+        
+        .action-buttons .btn {
+            flex: 1 !important;
+        }
+    }
+</style>
+{% endblock %}
